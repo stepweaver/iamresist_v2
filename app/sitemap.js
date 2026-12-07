@@ -1,5 +1,5 @@
 import { BASE_URL } from '@/lib/metadata';
-import { PRODUCT_SLUGS } from '@/lib/shopProducts';
+import { getPublicProductSlugs } from '@/lib/shopProducts';
 import { slugify } from '@/lib/utils/slugify';
 import { getAllBooks } from '@/lib/notion/books.repo';
 import { getJournalEntries } from '@/lib/notion/journal.repo';
@@ -129,7 +129,7 @@ export default async function sitemap() {
       if (!slug) return [];
       return [buildEntry(`/music/${encodeURIComponent(slug)}`, song.createdTime)];
     }),
-    ...PRODUCT_SLUGS.map((slug) => buildEntry(`/shop/${encodeURIComponent(slug)}`)),
+    ...getPublicProductSlugs().map((slug) => buildEntry(`/shop/${encodeURIComponent(slug)}`)),
   ];
 
   const dedupedEntries = new Map();

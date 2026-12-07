@@ -62,6 +62,17 @@ describe('getSubtotalCents — mixed cart', () => {
     expect(getSubtotalCents([believe])).toBe(1000);
     expect(getTotalCents([believe], 1)).toBe(1400);
   });
+
+  it('inverted flag uses the bumper tier, pools with other bumpers, and ships like them', () => {
+    const inverted = { slug: 'inverted-flag', productKey: 'invertedFlagIndividual', quantity: 1 };
+    expect(getSubtotalCents([inverted])).toBe(1000);
+    expect(getTotalCents([inverted], 1)).toBe(1400);
+    expect(getSubtotalCents([
+      bumper(1),
+      { slug: 'inverted-flag', productKey: 'invertedFlagIndividual', quantity: 2 },
+    ])).toBe(2400);
+    expect(getTotalCents([inverted, bumper(2)], 3)).toBe(2400);
+  });
 });
 
 describe('getSubtotalCents — empty cart', () => {

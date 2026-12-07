@@ -95,7 +95,7 @@ export default function StickerProductPage({ product }) {
           {/* Left: Product Image */}
           <div className="space-y-6">
             <Card className="p-8 lg:p-12">
-              <div className="relative aspect-square w-full max-w-lg mx-auto">
+              <div className={`relative w-full max-w-lg mx-auto ${product.imageAspect === '2 / 1' ? 'aspect-[2/1]' : 'aspect-square'}`}>
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent rounded-lg" />
                 <Image
                   src={product.image}
@@ -109,7 +109,7 @@ export default function StickerProductPage({ product }) {
               </div>
             </Card>
             <p className="text-center text-xs text-foreground/40 uppercase tracking-wider">
-              Actual sticker is die-cut to shape
+              {product.imageNote || 'Actual sticker is die-cut to shape'}
             </p>
           </div>
 

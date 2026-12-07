@@ -15,6 +15,7 @@ vi.mock('@/lib/metadata', () => ({
 
 vi.mock('@/lib/shopProducts', () => ({
   PRODUCT_SLUGS: ['signal-pack'],
+  getPublicProductSlugs: () => ['signal-pack'],
 }));
 
 vi.mock('@/lib/utils/slugify', () => ({

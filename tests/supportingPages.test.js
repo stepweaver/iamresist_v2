@@ -68,7 +68,7 @@ describe('supporting pages', () => {
   it('states that shop purchases support the independent project', () => {
     const shop = read('app/(site)/shop/page.jsx');
     expect(shop).toContain('Purchases support this independent project.');
-    expect(shop).toContain('SHOP_PRODUCTS');
+    expect(shop).toContain('getPublicShopProducts');
     expect(shop).not.toContain('independent resistance journalism');
   });
 });

@@ -1,18 +1,18 @@
 /**
  * Dynamic product page - renders sticker product by slug
- * Routes: /shop/sticker, /shop/gadsden, /shop/taco, /shop/all-mad-here, /shop/antifa, /shop/believe-nothing
+ * Routes: /shop/sticker, /shop/gadsden, /shop/taco, /shop/all-mad-here, /shop/antifa, /shop/believe-nothing, /shop/inverted-flag
  */
 
 import { notFound } from 'next/navigation';
 import StructuredData from '@/components/seo/StructuredData';
-import { getProductBySlug, PRODUCT_SLUGS } from '@/lib/shopProducts';
+import { getProductBySlug, getPublicProductSlugs, isPublicCatalogProduct } from '@/lib/shopProducts';
 import { buildProductMetadata, buildPageMetadata } from '@/lib/metadata';
 import StickerProductPage from '@/components/shop/StickerProductPage';
 import { buildBreadcrumbListSchema, buildProductSchema } from '@/lib/seo/schema';
 import { joinSeoDescriptionParts } from '@/lib/seo/text';
 
 export async function generateStaticParams() {
-  return PRODUCT_SLUGS.map((slug) => ({ slug }));
+  return getPublicProductSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   const slug = typeof resolvedParams?.slug === 'string' ? resolvedParams.slug : null;
   const product = slug ? getProductBySlug(slug) : null;
 
-  if (!product || !PRODUCT_SLUGS.includes(slug)) {
+  if (!product || !isPublicCatalogProduct(product)) {
     return buildPageMetadata({
       title: 'Shop',
       description: 'Premium vinyl stickers from I AM [RESIST].',
@@ -50,7 +50,7 @@ export default async function ProductPage({ params }) {
   const slug = typeof resolvedParams?.slug === 'string' ? resolvedParams.slug : null;
   const product = slug ? getProductBySlug(slug) : null;
 
-  if (!product || !PRODUCT_SLUGS.includes(slug)) {
+  if (!product || !isPublicCatalogProduct(product)) {
     notFound();
   }
 

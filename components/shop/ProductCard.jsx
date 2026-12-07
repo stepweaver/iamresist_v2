@@ -34,7 +34,7 @@ export default function ProductCard({ product }) {
     <Card className="p-6 hover:border-primary transition-all duration-200 group">
       <Link href={href} className="block">
         {/* Product Image */}
-        <div className="relative aspect-square w-full mb-6 bg-gradient-to-br from-primary/10 to-transparent rounded-lg overflow-hidden">
+        <div className={`relative w-full mb-6 bg-gradient-to-br from-primary/10 to-transparent rounded-lg overflow-hidden ${product.imageAspect === '2 / 1' ? 'aspect-[2/1]' : 'aspect-square'}`}>
           {imageError ? (
             <div className="absolute inset-0 flex items-center justify-center p-4">
               <span className="text-sm text-foreground/50 text-center uppercase tracking-wider">

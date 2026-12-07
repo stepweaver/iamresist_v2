@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ShoppingCart, Shield, Truck } from 'lucide-react';
-import { SHOP_PRODUCTS } from '@/lib/shopProducts';
+import { getPublicShopProducts } from '@/lib/shopProducts';
 import ProductCard from '@/components/shop/ProductCard';
 import PageMast from '@/components/design/PageMast';
 import { buildPageMetadata } from '@/lib/metadata';
@@ -43,7 +43,7 @@ export default function ShopPage() {
       <div className="max-w-[1600px] mx-auto px-1 sm:px-2 lg:px-3 py-6 sm:py-8">
         <p className="timestamp text-[10px] text-foreground/50 mb-6">Inventory</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {SHOP_PRODUCTS.map((product) => (
+          {getPublicShopProducts().map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
         </div>
