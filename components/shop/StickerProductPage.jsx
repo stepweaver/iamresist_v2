@@ -124,7 +124,17 @@ export default function StickerProductPage({ product }) {
               </h1>
               <p className="prose-copy text-lg text-foreground/70 italic mb-4">{product.tagline}</p>
               <SectionDivider className="mb-6" />
-              <p className="prose-copy text-foreground/80 leading-relaxed">{product.description}</p>
+              <div className="space-y-4">
+                {String(product.description || '')
+                  .split(/\n\s*\n/)
+                  .map((paragraph) => paragraph.trim())
+                  .filter(Boolean)
+                  .map((paragraph) => (
+                    <p key={paragraph} className="prose-copy text-foreground/80 leading-relaxed">
+                      {paragraph}
+                    </p>
+                  ))}
+              </div>
             </div>
 
             {/* Quantity & Add to Cart */}

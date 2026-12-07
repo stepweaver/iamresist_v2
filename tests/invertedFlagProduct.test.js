@@ -70,7 +70,10 @@ describe('RESIST — Inverted Flag catalog', () => {
     const { shop } = await loadModules();
     const product = shop.getProductBySlug('inverted-flag');
 
-    expect(product?.name).toBe('RESIST — Inverted Flag');
+    expect(product?.name).toBe('RESIST — A Nation in Distress');
+    expect(product?.tagline).toBe('American sovereignty. Foreign allegiance.');
+    expect(product?.description.startsWith('The inverted American flag represents a nation in distress.')).toBe(true);
+    expect(product?.description).not.toMatch(/vinyl|weatherproof|UV-resistant|bumper/i);
     expect(product?.slug).toBe('inverted-flag');
     expect(shop.getPublicProductSlugs()).not.toContain('inverted-flag');
     expect(shop.getPublicShopProducts().map((entry) => entry.slug)).not.toContain('inverted-flag');
@@ -131,7 +134,7 @@ describe('RESIST — Inverted Flag price resolution', () => {
       expect(config.printifyProductId).toBe(DEDICATED_PRINTIFY_ID);
       expect(config.printifyProductId).not.toBe(SHARED_PRINTIFY_ID);
       expect(config.printifyVariantId).toBeUndefined();
-      expect(config.productName).toBe('RESIST — Inverted Flag');
+      expect(config.productName).toBe('RESIST — A Nation in Distress');
     }
   });
 
@@ -205,10 +208,10 @@ describe('RESIST — Inverted Flag checkout', () => {
     for (const item of result.items) {
       expect(item.printifyProductId).toBe(DEDICATED_PRINTIFY_ID);
       expect(item.printifyVariantId).toBe('');
-      expect(item.productName).toBe('RESIST — Inverted Flag');
+      expect(item.productName).toBe('RESIST — A Nation in Distress');
       expect(item.sku).toMatch(/^INVERTED-FLAG-STICKER-00[135]$/);
     }
-    expect(stripe.getProductDisplayName('INVERTED-FLAG-STICKER-001')).toBe('RESIST — Inverted Flag');
+    expect(stripe.getProductDisplayName('INVERTED-FLAG-STICKER-001')).toBe('RESIST — A Nation in Distress');
 
     const skus = Object.values(stripe.PRODUCT_CONFIG).map((config) => config.sku);
     expect(new Set(skus).size).toBe(skus.length);
