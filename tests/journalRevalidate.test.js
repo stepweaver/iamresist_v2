@@ -50,3 +50,24 @@ describe('POST /api/revalidate journal', () => {
     expect(revalidatePath).not.toHaveBeenCalled();
   });
 });
+
+
+describe('POST /api/revalidate curated videos', () => {
+  it('expires the homepage, archive and detail routes when curated videos change', async () => {
+    revalidateTag.mockClear();
+    revalidatePath.mockClear();
+    const { POST } = await import('@/app/api/revalidate/route');
+    const response = await POST(new Request('https://www.iamresist.org/api/revalidate', {
+      method: 'POST',
+      body: JSON.stringify({ tags: ['curated-videos'] }),
+    }));
+    expect(response.status).toBe(200);
+    for (const tag of ['curated-videos', 'homepage-intel-feed', 'unified-archive', 'voices-more', 'notion-blocks']) {
+      expect(revalidateTag).toHaveBeenCalledWith(tag);
+    }
+    expect(revalidatePath).toHaveBeenCalledWith('/');
+    expect(revalidatePath).toHaveBeenCalledWith('/telescreen');
+    expect(revalidatePath).toHaveBeenCalledWith('/curated/[slug]', 'page');
+    expect(revalidatePath).not.toHaveBeenCalledWith('/journal');
+  });
+});
