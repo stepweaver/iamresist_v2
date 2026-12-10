@@ -72,6 +72,20 @@ export async function POST(req) {
       revalidatedPaths.push('/journal/[slug]');
     }
 
+    if (tagsToRun.includes('curated-videos')) {
+      for (const tag of ['homepage-intel-feed', 'unified-archive', 'voices-more', 'notion-blocks']) {
+        if (!tagsToRun.includes(tag)) revalidateTag(tag);
+      }
+      for (const path of ['/', '/telescreen', '/api/voices-more']) {
+        if (!revalidatedPaths.includes(path)) {
+          revalidatePath(path);
+          revalidatedPaths.push(path);
+        }
+      }
+      revalidatePath('/curated/[slug]', 'page');
+      revalidatedPaths.push('/curated/[slug]');
+    }
+
     return Response.json({ ok: true, revalidated: tagsToRun, revalidatedPaths });
   } catch (err) {
     console.error('[revalidate] Failed:', err);
